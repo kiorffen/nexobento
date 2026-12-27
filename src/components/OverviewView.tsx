@@ -279,7 +279,15 @@ export function OverviewView({ theme }: OverviewViewProps) {
                 style={{ borderColor: ui.border }}
               >
                 <div className="flex items-center gap-2 min-w-0 pr-2">
-                  <span className="truncate font-medium">{p.name}</span>
+                  <span className="truncate font-medium shrink-0 max-w-[46%]">{p.name}</span>
+                  {p.serviceLabel && (
+                    <span
+                      className="px-1.5 py-0.5 rounded mono text-[11px] truncate min-w-0"
+                      style={{ background: ui.elevatedBg, color: ui.accent }}
+                    >
+                      {p.serviceLabel}
+                    </span>
+                  )}
                   <span className="mono shrink-0" style={{ color: ui.textMuted }}>
                     #{p.pid}
                   </span>
@@ -321,7 +329,15 @@ export function OverviewView({ theme }: OverviewViewProps) {
                 style={{ borderColor: ui.border }}
               >
                 <div className="flex items-center gap-2 min-w-0 pr-2">
-                  <span className="truncate font-medium">{p.name}</span>
+                  <span className="truncate font-medium shrink-0 max-w-[46%]">{p.name}</span>
+                  {p.serviceLabel && (
+                    <span
+                      className="px-1.5 py-0.5 rounded mono text-[11px] truncate min-w-0"
+                      style={{ background: ui.elevatedBg, color: ui.accent }}
+                    >
+                      {p.serviceLabel}
+                    </span>
+                  )}
                   <span className="mono shrink-0" style={{ color: ui.textMuted }}>
                     #{p.pid}
                   </span>

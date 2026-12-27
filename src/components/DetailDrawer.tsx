@@ -19,6 +19,7 @@ import {
   revealInFinder,
   runDockerContainerAction,
 } from "../services/api";
+import { DEMO_CONTAINER_LOGS, isDemoMode } from "../utils/demoData";
 import { copyText, formatBytes } from "../utils/format";
 
 interface DetailDrawerProps {
@@ -43,6 +44,10 @@ export function DetailDrawer({ theme }: DetailDrawerProps) {
   const activeContainerId = detail?.kind === "docker" ? detail.containerId : null;
 
   const loadLogs = async (cid: string) => {
+    if (isDemoMode()) {
+      setLogs(DEMO_CONTAINER_LOGS[cid] ?? DEMO_CONTAINER_LOGS["c-api"]);
+      return;
+    }
     setLogsLoading(true);
     try {
       const lines = await fetchContainerLogs(cid, 80);

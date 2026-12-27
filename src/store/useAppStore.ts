@@ -11,6 +11,11 @@ import {
   loadAppSettings,
   saveAppSettings,
 } from "../services/api";
+import {
+  createDemoSnapshot,
+  DEMO_HISTORY,
+  isDemoMode,
+} from "../utils/demoData";
 
 export interface MetricHistory {
   cpu: number[];
@@ -91,15 +96,37 @@ let toastSeq = 0;
 let toastTimer: number | null = null;
 let pollInFlight = false;
 
+const INITIAL_DEMO = (() => {
+  if (!isDemoMode()) return null;
+  const params = new URLSearchParams(window.location.search);
+  const demoView = (params.get("demo") || "overview") as NavTab;
+  const demoTheme = params.get("theme") || "midnight-aurora";
+  const demoDetail = params.get("detail");
+  const demoSettings = params.get("settings") === "1";
+
+  let detailSel: DetailSelection = null;
+  if (demoDetail === "proc") detailSel = { kind: "proc", pid: 50257 };
+  else if (demoDetail === "docker") detailSel = { kind: "docker", containerId: "c-api" };
+
+  return {
+    snapshot: createDemoSnapshot(),
+    history: DEMO_HISTORY,
+    nav: demoView,
+    detail: detailSel,
+    settingsOpen: demoSettings,
+    themeId: demoTheme,
+  };
+})();
+
 export const useAppStore = create<AppStoreState>((set, get) => ({
-  snapshot: null,
-  history: { cpu: [], gpu: [], mem: [], rx: [], tx: [] },
-  loading: true,
+  snapshot: INITIAL_DEMO?.snapshot ?? null,
+  history: INITIAL_DEMO?.history ?? { cpu: [], gpu: [], mem: [], rx: [], tx: [] },
+  loading: !INITIAL_DEMO,
   error: null,
   paused: false,
   windowFocused: true,
-  nav: "overview",
-  detail: null,
+  nav: INITIAL_DEMO?.nav ?? "overview",
+  detail: INITIAL_DEMO?.detail ?? null,
 
   procSortBy: "cpu",
   procSortDir: "desc",
@@ -115,16 +142,18 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
   dockerQuery: "",
 
   commandPaletteOpen: false,
-  settingsOpen: false,
+  settingsOpen: INITIAL_DEMO?.settingsOpen ?? false,
   toast: null,
   settings: {
-    themeId: "midnight-aurora",
+    themeId: INITIAL_DEMO?.themeId ?? "midnight-aurora",
     refreshIntervalMs: 5000,
     showSystemProcesses: true,
     pauseWhenUnfocused: true,
   },
 
   init: async () => {
+    if (isDemoMode()) return;
+
     try {
       const saved = await loadAppSettings();
       set({
@@ -143,6 +172,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
   },
 
   pollSnapshot: async (overrideScope?: string) => {
+    if (isDemoMode()) return;
     if (pollInFlight && !overrideScope) return;
     pollInFlight = true;
     try {

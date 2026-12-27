@@ -86,7 +86,7 @@ export function PortsView({ theme }: PortsViewProps) {
           <input
             value={portQuery}
             onChange={(e) => setPortQuery(e.target.value)}
-            placeholder="搜索外部端口、服务项目名 (如 binscore)、进程或容器..."
+            placeholder="搜索外部端口、服务项目名 (如 vite / 5432)、进程或容器..."
             className="w-full bg-transparent outline-none text-xs"
             style={{ color: ui.textPrimary }}
           />

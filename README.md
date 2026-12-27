@@ -100,6 +100,30 @@ curl -fsSL https://raw.githubusercontent.com/kiorffen/nexobento/main/install.sh 
 
 ---
 
+## Screenshots
+
+### Real-Time Hardware, Network & Disk Overview (`Midnight Aurora`)
+<p align="center">
+  <img src="./docs/screenshots/overview-dashboard.png" alt="NexoBento Hardware & Disk Overview" width="92%" />
+</p>
+
+### Process Monitor with Smart `node` / `python` Service Detection & Dedicated Actions
+<p align="center">
+  <img src="./docs/screenshots/processes-monitor.png" alt="NexoBento Process Monitor" width="92%" />
+</p>
+
+### Port Inspector with Docker Penetration & Process Detail Drawer
+<p align="center">
+  <img src="./docs/screenshots/ports-inspector.png" alt="NexoBento Port Inspector & Detail Drawer" width="92%" />
+</p>
+
+### Native Docker Manager (`External → Internal` Ports & Live Logs · `Solarized Dark`)
+<p align="center">
+  <img src="./docs/screenshots/docker-manager.png" alt="NexoBento Docker Container Manager" width="92%" />
+</p>
+
+---
+
 ## Keyboard Shortcuts
 
 | Action | macOS |

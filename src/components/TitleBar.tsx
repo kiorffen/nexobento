@@ -11,6 +11,7 @@ import {
 import type { NexoTheme } from "../themes/presets";
 import { useAppStore } from "../store/useAppStore";
 import { formatBytes, formatRate } from "../utils/format";
+import { isDemoMode } from "../utils/demoData";
 import { BrandLogo } from "./BrandLogo";
 
 interface TitleBarProps {
@@ -72,9 +73,18 @@ export function TitleBar({ theme }: TitleBarProps) {
   return (
     <header
       data-tauri-drag-region
-      className="h-11 pl-[78px] pr-3 border-b flex items-center justify-between gap-2 shrink-0 select-none"
+      className="relative h-11 pl-[78px] pr-3 border-b flex items-center justify-between gap-2 shrink-0 select-none"
       style={{ background: ui.titlebarBg, borderColor: ui.border }}
     >
+      {/* 浏览器演示/截图模式下补齐 macOS 交通灯，原生 Tauri 窗口由系统渲染 */}
+      {isDemoMode() && (
+        <div className="absolute left-[14px] top-1/2 -translate-y-1/2 flex items-center gap-[8px]">
+          <span className="w-3 h-3 rounded-full" style={{ background: "#ff5f57" }} />
+          <span className="w-3 h-3 rounded-full" style={{ background: "#febc2e" }} />
+          <span className="w-3 h-3 rounded-full" style={{ background: "#28c840" }} />
+        </div>
+      )}
+
       {/* 左侧：品牌标识 */}
       <div className="flex items-center gap-2 min-w-0">
         <BrandLogo theme={theme} size={18} />

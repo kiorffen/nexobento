@@ -97,6 +97,30 @@ curl -fsSL https://raw.githubusercontent.com/kiorffen/nexobento/main/install.sh 
 
 ---
 
+## 界面预览
+
+### 硬件资源、实时网络与主盘 / 外接硬盘总览（`Midnight Aurora`）
+<p align="center">
+  <img src="./docs/screenshots/overview-dashboard.png" alt="NexoBento 系统与硬盘总览" width="92%" />
+</p>
+
+### 进程监控（CPU / 内存正倒排 · `node` / `python` 服务智能识别 · 独立操作列）
+<p align="center">
+  <img src="./docs/screenshots/processes-monitor.png" alt="NexoBento 进程监控" width="92%" />
+</p>
+
+### 端口映射穿透排查与右侧详情抽屉（完整命令行 & CWD 一键定位）
+<p align="center">
+  <img src="./docs/screenshots/ports-inspector.png" alt="NexoBento 端口映射与进程详情" width="92%" />
+</p>
+
+### Docker 容器管理（清晰标示「外部 → 内部」端口映射 & 实时日志 · `Solarized Dark`）
+<p align="center">
+  <img src="./docs/screenshots/docker-manager.png" alt="NexoBento Docker 容器管理" width="92%" />
+</p>
+
+---
+
 ## 快捷键一览
 
 | 操作 | macOS |
